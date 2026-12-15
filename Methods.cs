@@ -87,13 +87,13 @@ public static class Methods
         {
             string row;
             string type;
-            int rowCount = 1;
+            int rowNumber = 1;
             string[] columns;
 
             reader.ReadLine();
             while ((row = reader.ReadLine()) != null)
             {
-                rowCount++;
+                rowNumber++;
                 columns = row.Split(",");
 
                 type = columns[1].ToUpper().Trim();
@@ -136,23 +136,23 @@ public static class Methods
 
                 Transaction transaction = new Transaction()
                 {
-                    Date = ParseDate(columns[0], path, rowCount),
+                    Date = ParseDate(columns[0], path, rowNumber),
                     Type = columns[1].ToUpper().TrimStart().TrimEnd(),
                     Name = columns[2].ToUpper().TrimStart().TrimEnd(),
-                    Quantity = ParseDecimal(columns[3], path, rowCount),
-                    Amount = ParseDecimal(columns[4], path, rowCount),
+                    Quantity = ParseDecimal(columns[3], path, rowNumber),
+                    Amount = ParseDecimal(columns[4], path, rowNumber),
                     Currency = columns[5].ToUpper().TrimEnd()
                 };
                 try
                 {
 
-                    UpdatePortfolio(portfolio, transaction, path, rowCount);
+                    UpdatePortfolio(portfolio, transaction, path, rowNumber);
                 }
                 catch (Exception e)
                 {
                     Console.Clear();
                     Console.WriteLine(transaction);
-                    Console.WriteLine($"Currently on row {rowCount} \n\n");
+                    Console.WriteLine($"Currently on row {rowNumber} \n\n");
                     Console.WriteLine(e);
                 }
             }
@@ -164,17 +164,17 @@ public static class Methods
     }
 
     // Process transactin and store in portfolio
-    private static void UpdatePortfolio(Portfolio portfolio, Transaction transaction, string path, int rowCount)
+    private static void UpdatePortfolio(Portfolio portfolio, Transaction transaction, string path, int rowNumber)
     {
         if (string.IsNullOrEmpty(transaction.Name) &&
                 (transaction.Type == Buy || transaction.Type == Sell || transaction.Type == Split || transaction.Type == Reverse))
         {
-            throw new Exception($"No ticker or investment name chosen in {path} at row {rowCount} for transaction type {transaction.Type}");
+            throw new Exception($"No ticker or investment name chosen in {path} at row {rowNumber} for transaction type {transaction.Type}");
         }
 
         if(string.IsNullOrEmpty(transaction.Currency))
         {
-            throw new Exception($"No currency in {path} at row {rowCount} for transaction type {transaction.Type}");
+            throw new Exception($"No currency in {path} at row {rowNumber} for transaction type {transaction.Type}");
         }
 
         Investment investment;
@@ -263,7 +263,7 @@ public static class Methods
                 break;
 
             Default:
-                throw new Exception($"Unknown transaction type in {path} at row {rowCount}");
+                throw new Exception($"Unknown transaction type in {path} at row {rowNumber}");
         }
     }
 
@@ -321,37 +321,45 @@ public static class Methods
         return result;
     }
 
-    private static int ParseInt(string value, string path, int rowCount)
+    private static int ParseInt(string value, string path, int rowNumber)
     {
         int result = 0;
         if (int.TryParse(value.ToUpper().TrimEnd(), out result) == false)
         {
-            throw new Exception($"No quantity found in {path} at row {rowCount}");
+            throw new Exception($"No quantity found in {path} at row {rowNumber}");
         }
 
         return result;
     }
 
-    private static decimal ParseDecimal(string value, string path, int rowCount)
+    private static decimal ParseDecimal(string value, string path, int rowNumber)
     {
         decimal result = 0;
         if (decimal.TryParse(value.ToUpper().TrimEnd(), out result) == false)
         {
-            throw new Exception($"No data found in {path} at row {rowCount}");
+            throw new Exception($"No data found in {path} at row {rowNumber}");
         }
 
         return result;
     }
 
-    private static DateTime ParseDate(string value, string path, int rowCount)
+    private static DateTime ParseDate(string value, string path, int rowNumber)
     {
         DateTime result;
         if (DateTime.TryParse(value, out result) == false)
         {
-            throw new Exception($"Could not parse date in {path} at row {rowCount}");
+            throw new Exception($"Could not parse date in {path} at row {rowNumber}");
         }
 
         return result;
+    }
+    
+    //ToDo: complete methods for contribution room
+    public static Dictionary<int, decimal> GetContributionRoom()
+    {
+        Dictionary<int, decimal> room = new Dictionary<int, decimal>();
+        // fetch data from file here
+        return room;
     }
 }
 

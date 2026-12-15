@@ -134,35 +134,35 @@ public static class Writer
             Console.WriteLine();
 
             Console.WriteLine(output, Tab, WriteLabel("Book Value", WidthNormal), WriteNumeric(bookValue, WidthNormal));
-            Console.WriteLine(output, Tab, WriteLabel("Market Value", WidthNormal), 
-                WriteLabel(investment.Value.Holdings.Sum(x=> x.Value.MarketValue()).ToString("N2"), 
+            Console.WriteLine(output, Tab, WriteLabel("Market Value", WidthNormal),
+                WriteLabel(investment.Value.Holdings.Sum(x=> x.Value.MarketValue()).ToString("N2"),
                     WidthNormal, Position.Right));
-            Console.WriteLine(output, Tab, WriteLabel("Open Profit", WidthNormal), 
+            Console.WriteLine(output, Tab, WriteLabel("Open Profit", WidthNormal),
                 WriteNumeric(investment.Value.Holdings.Sum(x=> x.Value.OpenProfit()), WidthNormal));
             Console.WriteLine();
-            
+
             Console.WriteLine(output, Tab, WriteLabel("Cash", WidthNormal), WriteNumeric(cash, WidthNormal));
             Console.WriteLine();
 
             decimal totalValue = investment.Value.Holdings.Sum(x => x.Value.CostTotal)
                                  + investment.Value.Holdings.Sum(x => x.Value.OpenProfit())
                                  + investment.Value.Cash;
-                                     
+
             decimal percentage = 0;
             if (investment.Value.Contributions.Values.Sum(x => x.Deposit) > 0)
             {
                 percentage = totalValue / investment.Value.Contributions.Sum(x => x.Value.Deposit) -1;
             }
-            
+
             Console.WriteLine(output, Tab, WriteLabel("Total Value", WidthNormal),
                 WriteNumeric(
                     totalValue,
-                    WidthNormal) 
+                    WidthNormal)
             );
-            
+
             Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( percentage.ToString("P1"), WidthNormal, Position.Right) );
             Console.WriteLine();
-            
+
 
             WriteHoldings(investment.Value);
 
@@ -173,7 +173,7 @@ public static class Writer
     {
         Dictionary<string, Holding> holdings = investment.Holdings;
         IEnumerable<KeyValuePair<string, Holding>> aboveZero = holdings.Where(x => x.Value.Quantity > 0).OrderBy(x=> x.Key);
-        
+
         if (aboveZero.Count() > 0)
         {
             WriteTableHoldingCurrent(aboveZero);
@@ -193,15 +193,15 @@ public static class Writer
         string row = template.Replace('_', '|');
 
         Console.WriteLine(header,
-            Underline, 
-            WriteLabel("Name", WidthSmall, Position.Center), 
-            WriteLabel("Quantity", WidthNormal, Position.Center), 
-            WriteLabel("Cost Per", WidthSmall, Position.Center), 
+            Underline,
+            WriteLabel("Name", WidthSmall, Position.Center),
+            WriteLabel("Quantity", WidthNormal, Position.Center),
+            WriteLabel("Cost Per", WidthSmall, Position.Center),
             WriteLabel("Market Value", WidthNormal, Position.Center),
-            WriteLabel("Book Value", WidthNormal, Position.Center), 
-            WriteLabel("Market Value", WidthNormal, Position.Center), 
-            WriteLabel("Open Profit", WidthNormal, Position.Center), 
-            WriteLabel("%", WidthSmall, Position.Center), 
+            WriteLabel("Book Value", WidthNormal, Position.Center),
+            WriteLabel("Market Value", WidthNormal, Position.Center),
+            WriteLabel("Open Profit", WidthNormal, Position.Center),
+            WriteLabel("%", WidthSmall, Position.Center),
             Reset
         );
 
@@ -217,7 +217,7 @@ public static class Writer
                 WriteNumeric(holding.Value.MarketValue(), WidthNormal),
                 WriteNumeric(holding.Value.OpenProfit(), WidthNormal),
                 WriteLabel($"{holding.Value.MarketValue() / holding.Value.CostTotal - 1:P1}",
-                    WidthSmall, Position.Right), 
+                    WidthSmall, Position.Right),
                 Reset
             );
         }
@@ -228,17 +228,17 @@ public static class Writer
     private static void WriteTableHoldings(Investment investment)
     {
         Dictionary<string, Holding> holdings = investment.Holdings;
-        
+
         string template= "_{0}{1}_{2}_{3}_{4}_{5}_{6}_{7}_{8}_{9}{10}_";
         string header = template.Replace('_',' ');
         string row = template.Replace('_', '|');
 
         Console.WriteLine(header,
-            Underline, WriteLabel("Name", WidthSmall, Position.Center), 
-            WriteLabel("Quantity", WidthNormal, Position.Center), 
-            WriteLabel("Cost Per", WidthSmall, Position.Center), 
-            WriteLabel("Book Value", WidthNormal, Position.Center), 
-            WriteLabel("Payout", WidthNormal, Position.Center), 
+            Underline, WriteLabel("Name", WidthSmall, Position.Center),
+            WriteLabel("Quantity", WidthNormal, Position.Center),
+            WriteLabel("Cost Per", WidthSmall, Position.Center),
+            WriteLabel("Book Value", WidthNormal, Position.Center),
+            WriteLabel("Payout", WidthNormal, Position.Center),
             WriteLabel("Sales Profit", WidthNormal, Position.Center),
             WriteLabel("Open Profit", WidthNormal, Position.Center),
             WriteLabel("Total Profit", WidthNormal, Position.Center),
@@ -253,14 +253,14 @@ public static class Writer
             {
                 percentage = (holding.Value.TotalProfit() / investment.Contributions.Sum(x => x.Value.Deposit));
             }
-            
+
             Console.WriteLine(row,
-                Underline, WriteLabel(holding.Key, WidthSmall), 
-                WriteNumeric(holding.Value.Quantity, WidthNormal), 
-                WriteNumeric(holding.Value.CostPer(), WidthSmall), 
-                WriteNumeric(holding.Value.CostTotal, WidthNormal), 
-                WriteNumeric(holding.Value.Payout, WidthNormal), 
-                WriteNumeric(holding.Value.SalesProfit, WidthNormal), 
+                Underline, WriteLabel(holding.Key, WidthSmall),
+                WriteNumeric(holding.Value.Quantity, WidthNormal),
+                WriteNumeric(holding.Value.CostPer(), WidthSmall),
+                WriteNumeric(holding.Value.CostTotal, WidthNormal),
+                WriteNumeric(holding.Value.Payout, WidthNormal),
+                WriteNumeric(holding.Value.SalesProfit, WidthNormal),
                 WriteNumeric(holding.Value.OpenProfit(), WidthNormal),
                 WriteNumeric(holding.Value.TotalProfit(), WidthNormal),
                 WriteLabel(percentage.ToString("P1") , WidthSmall, Position.Center),
@@ -341,7 +341,7 @@ public static class Writer
                     result[i + difference] = value[i];
                 }
 
-                for(int i = 0; i < difference; i++)
+                for (int i = 0; i < difference; i++)
                 {
                     result[i] = ' ';
                 }
@@ -349,5 +349,31 @@ public static class Writer
         }
 
         return new string(result);
+    }
+    
+    //ToDo: complete write
+    public static void WriteContributions(Portfolio portfolio)
+    {
+        WriteHeader($"{Tab}Contributions",
+            PortfolioSeparatorChar,
+            PortfolioSeparatorWidth,
+            PortfolioSeparatorColor,
+            PortfolioMessageColour, true);
+        
+        Dictionary<int, Contribution> contributions = portfolio.InvestmentByCurrency["CAD"].Contributions;
+        Dictionary<int, decimal> contributionRoom = Methods.GetContributionRoom();
+        
+        int yearStart = contributionRoom.Min(x => x.Key);
+        int yearEnd = contributionRoom.Max(x => x.Key);
+
+        decimal balanceStart = 0;
+        decimal balanceEnd = 0;
+        decimal balanceDeposit = 0; // Room left for deposits before year-end
+        decimal roomIncrease = 0;
+        decimal withdrawal = 0;
+        
+        // loop here
+        
+
     }
 }
