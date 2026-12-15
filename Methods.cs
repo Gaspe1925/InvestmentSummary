@@ -355,11 +355,35 @@ public static class Methods
     }
     
     //ToDo: complete methods for contribution room
-    public static Dictionary<int, decimal> GetContributionRoom()
+    public static Dictionary<int, decimal> GetContributionIncreases()
     {
-        Dictionary<int, decimal> room = new Dictionary<int, decimal>();
-        // fetch data from file here
-        return room;
+        Dictionary<int, decimal> contributionIncreases = new Dictionary<int, decimal>();
+        using (StreamReader reader = new StreamReader(ContributionFile))
+        {
+            reader.ReadLine();
+            string row;
+            string[] columns;
+            int year = 0;
+            decimal amount = 0;
+            
+            while ((row = reader.ReadLine()) != null)
+            {
+                columns = row.Split(',');
+                if (int.TryParse(columns[0], out year) == false)
+                {
+                    throw new Exception("Could not parse year in contributions file");
+                }
+                
+                if (decimal.TryParse(columns[0], out amount) == false)
+                {
+                    throw new Exception("Could not parse amout in contributions file");
+                }
+                
+                contributionIncreases.Add(year,amount);
+            }
+        }
+        
+        return contributionIncreases;
     }
 }
 

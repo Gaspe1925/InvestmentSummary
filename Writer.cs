@@ -361,19 +361,45 @@ public static class Writer
             PortfolioMessageColour, true);
         
         Dictionary<int, Contribution> contributions = portfolio.InvestmentByCurrency["CAD"].Contributions;
-        Dictionary<int, decimal> contributionRoom = Methods.GetContributionRoom();
+        Dictionary<int, decimal> contributionIncreases = Methods.GetContributionIncreases();
         
-        int yearStart = contributionRoom.Min(x => x.Key);
-        int yearEnd = contributionRoom.Max(x => x.Key);
+        int yearStart = contributionIncreases.Min(x => x.Key);
+        int yearEnd = contributionIncreases.Max(x => x.Key);
 
+        if (yearStart == 0)
+        {
+            Console.WriteLine("Check contribution file for missing data");
+            return;
+        }
+        
         decimal balanceStart = 0;
-        decimal balanceEnd = 0;
-        decimal balanceDeposit = 0; // Room left for deposits before year-end
+        // decimal balanceEnd = 0;
+        decimal contributionRoom = 0; 
         decimal roomIncrease = 0;
+        decimal deposits = 0;
         decimal withdrawal = 0;
         
-        // loop here
-        
+        for (int i = yearStart; i < yearEnd; i++)
+        {
+            if (contributionIncreases.ContainsKey(i) == false)
+            {
+                throw new Exception($"Could not find year {i} in contribution file");
+            }
+            
+            if (contributions.ContainsKey(i) == false)
+            {
+                throw new Exception($"Could not find year {i} in portfolio data");
+            }
+            
+            roomIncrease = contributionIncreases[i];
+            deposits = contributions[i].Deposit;
+            contributionRoom = balanceStart + roomIncrease - deposits;
+            withdrawal = contributions[i].Withdrawal;
+            // write here
+
+            
+            balanceStart = contributionRoom - withdrawal;
+        }
 
     }
 }
