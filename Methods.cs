@@ -36,7 +36,7 @@ public static class Methods
         return results;
     }
 
-    public static async Task<Dictionary<string, decimal>> GetQuotes()
+    public static async Task<Dictionary<string, decimal>> GetStockQuotes()
     {
         Dictionary<string, decimal> quotes = new Dictionary<string, decimal>();
 
@@ -221,7 +221,7 @@ public static class Methods
 
             case Withdrawal:
                 investment.Cash -= transaction.Amount;
-                contribution.Withdrawal -= transaction.Amount;
+                contribution.Withdrawal += transaction.Amount;
                 break;
 
             case Buy:
@@ -354,7 +354,6 @@ public static class Methods
         return result;
     }
     
-    //ToDo: complete methods for contribution room
     public static Dictionary<int, decimal> GetContributionIncreases()
     {
         Dictionary<int, decimal> contributionIncreases = new Dictionary<int, decimal>();

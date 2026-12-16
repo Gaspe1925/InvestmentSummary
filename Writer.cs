@@ -117,7 +117,7 @@ public static class Writer
 
             decimal deposits = investment.Value.Contributions.Sum(x => x.Value.Deposit);
             decimal withdrwals = investment.Value.Contributions.Sum(x => x.Value.Withdrawal);
-            decimal netDeposits = deposits + withdrwals;
+            decimal netDeposits = deposits - withdrwals;
             decimal cash = investment.Value.Cash;
             decimal profits = investment.Value.Holdings.Sum(x => x.Value.SalesProfit);
             decimal payouts = investment.Value.Holdings.Sum(x => x.Value.Payout);
@@ -351,7 +351,6 @@ public static class Writer
         return new string(result);
     }
     
-    //ToDo: complete write
     public static void WriteContributions(Portfolio portfolio)
     {
         WriteHeader($"{Tab}Contributions",
@@ -404,7 +403,7 @@ public static class Writer
             Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
             
             // set balance
-            balanceStart = contributionRoom - withdrawal;
+            balanceStart = contributionRoom + withdrawal;
         }
 
     }
