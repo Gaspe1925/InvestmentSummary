@@ -371,12 +371,12 @@ public static class Methods
                 columns = row.Split(',');
                 if (int.TryParse(columns[0], out year) == false)
                 {
-                    throw new Exception("Could not parse year in contributions file");
+                    throw new Exception($"Could not parse {columns[0]} as year in contributions file");
                 }
                 
-                if (decimal.TryParse(columns[0], out amount) == false)
+                if (decimal.TryParse(columns[1], out amount) == false)
                 {
-                    throw new Exception("Could not parse amout in contributions file");
+                    throw new Exception($"Could not parse {columns[1]} as amout in contributions file");
                 }
                 
                 contributionIncreases.Add(year,amount);

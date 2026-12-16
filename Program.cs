@@ -30,6 +30,6 @@ portfolios.Add(total);
 Methods.UpdateMarketPrice(portfolios, quotes);
 
 Writer.WritePortfolios(portfolios);
-// Writer.WriteContributions(total);
+Writer.WriteContributions(total);
 
 Console.Read();

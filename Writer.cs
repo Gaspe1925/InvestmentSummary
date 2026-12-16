@@ -378,26 +378,32 @@ public static class Writer
         decimal roomIncrease = 0;
         decimal deposits = 0;
         decimal withdrawal = 0;
-        
-        for (int i = yearStart; i < yearEnd; i++)
+
+        for (int i = yearStart; i <= yearEnd; i++)
         {
             if (contributionIncreases.ContainsKey(i) == false)
             {
                 throw new Exception($"Could not find year {i} in contribution file");
             }
-            
+
             if (contributions.ContainsKey(i) == false)
             {
                 throw new Exception($"Could not find year {i} in portfolio data");
             }
-            
+
             roomIncrease = contributionIncreases[i];
             deposits = contributions[i].Deposit;
             contributionRoom = balanceStart + roomIncrease - deposits;
             withdrawal = contributions[i].Withdrawal;
-            // write here
-
             
+            Console.WriteLine($"{Tab}{WriteLabel("Year", WidthNormal)}{WriteNumeric(i,WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Balance",WidthNormal)}{WriteNumeric(balanceStart, WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Increase",WidthNormal)}{WriteNumeric(roomIncrease,WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Deposits",WidthNormal)}{WriteNumeric(deposits, WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Room Available",WidthNormal)}{WriteNumeric(contributionRoom, WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
+            
+            // set balance
             balanceStart = contributionRoom - withdrawal;
         }
 
