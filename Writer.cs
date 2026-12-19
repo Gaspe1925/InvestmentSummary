@@ -144,25 +144,35 @@ public static class Writer
             Console.WriteLine(output, Tab, WriteLabel("Cash", WidthNormal), WriteNumeric(cash, WidthNormal));
             Console.WriteLine();
 
-            decimal totalValue = investment.Value.Holdings.Sum(x => x.Value.CostTotal)
+            decimal currentValue = investment.Value.Holdings.Sum(x => x.Value.CostTotal)
                                  + investment.Value.Holdings.Sum(x => x.Value.OpenProfit())
                                  + investment.Value.Cash;
 
-            decimal percentage = 0;
+            decimal currentValuePercentage = 0;
             if (investment.Value.Contributions.Values.Sum(x => x.Deposit) > 0)
             {
-                percentage = totalValue / investment.Value.Contributions.Sum(x => x.Value.Deposit) -1;
+                currentValuePercentage = currentValue / investment.Value.Contributions.Sum(x => x.Value.Deposit);
             }
 
-            Console.WriteLine(output, Tab, WriteLabel("Total Value", WidthNormal),
-                WriteNumeric(
-                    totalValue,
-                    WidthNormal)
-            );
+            Console.WriteLine(output, Tab, WriteLabel("Current Value", WidthNormal), WriteNumeric(currentValue, WidthNormal));
 
-            Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( percentage.ToString("P1"), WidthNormal, Position.Right) );
+            Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( currentValuePercentage.ToString("P1"), WidthNormal, Position.Right));
             Console.WriteLine();
 
+            decimal totalReturn = investment.Value.Holdings.Sum(x => x.Value.Payout)
+                                  + investment.Value.Holdings.Sum(x => x.Value.SalesProfit)
+                                  + investment.Value.Holdings.Sum(x => x.Value.OpenProfit());
+
+            decimal totalRetrunPercentage = 0;
+            if(investment.Value.Contributions.Sum(x=>x.Value.Deposit) > 0)
+            {
+                totalRetrunPercentage = totalReturn / investment.Value.Contributions.Sum(x=>x.Value.Deposit);
+                
+            }
+                
+            Console.WriteLine(output, Tab, WriteLabel("Total Return", WidthNormal), WriteNumeric(totalReturn, WidthNormal));
+            Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( totalRetrunPercentage.ToString("P1"), WidthNormal, Position.Right));
+            Console.WriteLine();
 
             WriteHoldings(investment.Value);
 
