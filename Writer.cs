@@ -188,7 +188,7 @@ public static class Writer
 
     private static void WriteTableHoldingCurrent(IEnumerable<KeyValuePair<string, Holding>> holdings)
     {
-        string template= "_{0}{1}_{2}_{3}_{4}_{5}_{6}_{7}_{8}{9}";
+        string template= "_{0}{1}_{2}_{3}_{4}_{5}_{6}_{7}_{8}{9}_";
         string header = template.Replace('_',' ');
         string row = template.Replace('_', '|');
 
@@ -371,8 +371,7 @@ public static class Writer
             return;
         }
         
-        decimal balanceStart = 0;
-        // decimal balanceEnd = 0;
+        decimal balance = 0;
         decimal contributionRoom = 0; 
         decimal roomIncrease = 0;
         decimal deposits = 0;
@@ -389,21 +388,22 @@ public static class Writer
             {
                 throw new Exception($"Could not find year {i} in portfolio data");
             }
-
+            
             roomIncrease = contributionIncreases[i];
+            balance += roomIncrease;
             deposits = contributions[i].Deposit;
-            contributionRoom = balanceStart + roomIncrease - deposits;
+            contributionRoom = balance - deposits;
             withdrawal = contributions[i].Withdrawal;
             
             Console.WriteLine($"{Tab}{WriteLabel("Year", WidthNormal)}{WriteNumeric(i,WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Balance",WidthNormal)}{WriteNumeric(balanceStart, WidthNormal)}");
             Console.WriteLine($"{Tab}{WriteLabel("Increase",WidthNormal)}{WriteNumeric(roomIncrease,WidthNormal)}");
+            Console.WriteLine($"{Tab}{WriteLabel("Balance",WidthNormal)}{WriteNumeric(balance, WidthNormal)}");
             Console.WriteLine($"{Tab}{WriteLabel("Deposits",WidthNormal)}{WriteNumeric(deposits, WidthNormal)}");
             Console.WriteLine($"{Tab}{WriteLabel("Room Available",WidthNormal)}{WriteNumeric(contributionRoom, WidthNormal)}");
             Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
             
             // set balance
-            balanceStart = contributionRoom + withdrawal;
+            balance = contributionRoom + withdrawal;
         }
 
     }
