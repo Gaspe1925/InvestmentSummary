@@ -26,6 +26,8 @@ public static class Writer
     private static readonly ConsoleColor HoldingSeparatorColor;
     private static readonly ConsoleColor HoldingMessageColour;
 
+    private static readonly int ContributionWriteLimit;
+
     private enum Position
     {
         Left,
@@ -53,6 +55,8 @@ public static class Writer
         int.TryParse(config["Holding:separator_width"], out HoldingSeparatorWidth);
         Enum.TryParse(config["Holding:separator_colour"] , out HoldingSeparatorColor);
         Enum.TryParse(config["Holding:message_colour"], out HoldingMessageColour);
+
+        int.TryParse(config["General:contribution_write_limit"], out ContributionWriteLimit);
     }
 
     private static void WriteHeader(string message,char c, int repeat,
@@ -404,17 +408,19 @@ public static class Writer
             deposits = contributions[i].Deposit;
             contributionRoom = balance - deposits;
             withdrawal = contributions[i].Withdrawal;
-            
-            Console.WriteLine($"{Tab}{WriteLabel("Year", WidthNormal)}{WriteNumeric(i,WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Increase",WidthNormal)}{WriteNumeric(roomIncrease,WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Balance",WidthNormal)}{WriteNumeric(balance, WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Deposits",WidthNormal)}{WriteNumeric(deposits, WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Room Available",WidthNormal)}{WriteNumeric(contributionRoom, WidthNormal)}");
-            Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
+
+            if ( i > yearEnd - ContributionWriteLimit && i <= yearEnd) 
+            {
+                Console.WriteLine($"{Tab}{WriteLabel("Year", WidthNormal)}{WriteNumeric(i,WidthNormal)}");
+                Console.WriteLine($"{Tab}{WriteLabel("Increase",WidthNormal)}{WriteNumeric(roomIncrease,WidthNormal)}");
+                Console.WriteLine($"{Tab}{WriteLabel("Balance",WidthNormal)}{WriteNumeric(balance, WidthNormal)}");
+                Console.WriteLine($"{Tab}{WriteLabel("Deposits",WidthNormal)}{WriteNumeric(deposits, WidthNormal)}");
+                Console.WriteLine($"{Tab}{WriteLabel("Room Available",WidthNormal)}{WriteNumeric(contributionRoom, WidthNormal)}");
+                Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
+            }
             
             // set balance
             balance = contributionRoom + withdrawal;
         }
-
     }
 }
