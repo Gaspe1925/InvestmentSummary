@@ -219,18 +219,18 @@ public static class Writer
             Reset
         );
 
-        foreach (var holding in holdings)
+        foreach (var ticker in holdings)
         {
             Console.WriteLine(row,
                 Underline,
-                WriteLabel(holding.Key, WidthSmall),
-                WriteNumeric(holding.Value.Quantity, WidthNormal),
-                WriteLabel(holding.Value.CostPer().ToString("N2"), WidthSmall,Position.Right),
-                WriteLabel(holding.Value.MarketPrice.ToString("N2"), WidthNormal, Position.Right),
-                WriteNumeric(holding.Value.CostTotal, WidthNormal),
-                WriteNumeric(holding.Value.MarketValue(), WidthNormal),
-                WriteNumeric(holding.Value.OpenProfit(), WidthNormal),
-                WriteLabel($"{holding.Value.MarketValue() / holding.Value.CostTotal - 1:P1}",
+                WriteLabel(ticker.Key, WidthSmall),
+                WriteNumeric(ticker.Value.Quantity, WidthNormal),
+                WriteLabel(ticker.Value.CostPer().ToString("N2"), WidthSmall,Position.Right),
+                WriteLabel(ticker.Value.MarketPrice.ToString("N2"), WidthNormal, Position.Right),
+                WriteNumeric(ticker.Value.CostTotal, WidthNormal),
+                WriteNumeric(ticker.Value.MarketValue(), WidthNormal),
+                WriteNumeric(ticker.Value.OpenProfit(), WidthNormal),
+                WriteLabel($"{ticker.Value.MarketValue() / ticker.Value.CostTotal - 1:P1}",
                     WidthSmall, Position.Right),
                 Reset
             );
@@ -260,23 +260,23 @@ public static class Writer
             Reset
         );
 
-        foreach (var holding in holdings)
+        foreach (var ticker in holdings.Keys.Order())
         {
             decimal percentage = 0;
             if (investment.Contributions.Sum(x => x.Value.Deposit) > 0)
             {
-                percentage = (holding.Value.TotalProfit() / investment.Contributions.Sum(x => x.Value.Deposit));
+                percentage = (holdings[ticker].TotalProfit() / investment.Contributions.Sum(x => x.Value.Deposit));
             }
 
             Console.WriteLine(row,
-                Underline, WriteLabel(holding.Key, WidthSmall),
-                WriteNumeric(holding.Value.Quantity, WidthNormal),
-                WriteNumeric(holding.Value.CostPer(), WidthSmall),
-                WriteNumeric(holding.Value.CostTotal, WidthNormal),
-                WriteNumeric(holding.Value.Payout, WidthNormal),
-                WriteNumeric(holding.Value.SalesProfit, WidthNormal),
-                WriteNumeric(holding.Value.OpenProfit(), WidthNormal),
-                WriteNumeric(holding.Value.TotalProfit(), WidthNormal),
+                Underline, WriteLabel(ticker, WidthSmall),
+                WriteNumeric(holdings[ticker].Quantity, WidthNormal),
+                WriteNumeric(holdings[ticker].CostPer(), WidthSmall),
+                WriteNumeric(holdings[ticker].CostTotal, WidthNormal),
+                WriteNumeric(holdings[ticker].Payout, WidthNormal),
+                WriteNumeric(holdings[ticker].SalesProfit, WidthNormal),
+                WriteNumeric(holdings[ticker].OpenProfit(), WidthNormal),
+                WriteNumeric(holdings[ticker].TotalProfit(), WidthNormal),
                 WriteLabel(percentage.ToString("P1") , WidthSmall, Position.Center),
                 Reset
             );
