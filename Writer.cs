@@ -56,7 +56,7 @@ public static class Writer
         Enum.TryParse(config["Holding:separator_colour"] , out HoldingSeparatorColor);
         Enum.TryParse(config["Holding:message_colour"], out HoldingMessageColour);
 
-        int.TryParse(config["General:contribution_write_limit"], out ContributionWriteLimit);
+        int.TryParse(config["Report:contribution_write_limit"], out ContributionWriteLimit);
     }
 
     private static void WriteHeader(string message,char c, int repeat,
