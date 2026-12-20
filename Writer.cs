@@ -215,7 +215,7 @@ public static class Writer
             WriteLabel("Book Value", WidthNormal, Position.Center),
             WriteLabel("Market Value", WidthNormal, Position.Center),
             WriteLabel("Open Profit", WidthNormal, Position.Center),
-            WriteLabel("% of Deposit", WidthSmall, Position.Center),
+            WriteLabel("%", WidthSmall, Position.Center),
             Reset
         );
 
@@ -256,7 +256,7 @@ public static class Writer
             WriteLabel("Sales Profit", WidthNormal, Position.Center),
             WriteLabel("Open Profit", WidthNormal, Position.Center),
             WriteLabel("Total Profit", WidthNormal, Position.Center),
-            WriteLabel("% of Deposit", WidthSmall, Position.Center),
+            WriteLabel("%", WidthSmall, Position.Center),
             Reset
         );
 
