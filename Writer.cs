@@ -160,7 +160,7 @@ public static class Writer
 
             Console.WriteLine(output, Tab, WriteLabel("Current Value", WidthNormal), WriteNumeric(currentValue, WidthNormal));
 
-            Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( currentValuePercentage.ToString("P1"), WidthNormal, Position.Right));
+            Console.WriteLine(output, Tab, WriteLabel("% of Deposit", WidthNormal), WriteLabel( currentValuePercentage.ToString("P1"), WidthNormal, Position.Right));
             Console.WriteLine();
 
             decimal totalReturn = investment.Value.Holdings.Sum(x => x.Value.Payout)
@@ -175,7 +175,7 @@ public static class Writer
             }
                 
             Console.WriteLine(output, Tab, WriteLabel("Total Return", WidthNormal), WriteNumeric(totalReturn, WidthNormal));
-            Console.WriteLine(output, Tab, WriteLabel("%", WidthNormal), WriteLabel( totalRetrunPercentage.ToString("P1"), WidthNormal, Position.Right));
+            Console.WriteLine(output, Tab, WriteLabel("% of Deposit", WidthNormal), WriteLabel( totalRetrunPercentage.ToString("P1"), WidthNormal, Position.Right));
             Console.WriteLine();
 
             WriteHoldings(investment.Value);
@@ -215,7 +215,7 @@ public static class Writer
             WriteLabel("Book Value", WidthNormal, Position.Center),
             WriteLabel("Market Value", WidthNormal, Position.Center),
             WriteLabel("Open Profit", WidthNormal, Position.Center),
-            WriteLabel("%", WidthSmall, Position.Center),
+            WriteLabel("% of Deposit", WidthSmall, Position.Center),
             Reset
         );
 
@@ -256,7 +256,7 @@ public static class Writer
             WriteLabel("Sales Profit", WidthNormal, Position.Center),
             WriteLabel("Open Profit", WidthNormal, Position.Center),
             WriteLabel("Total Profit", WidthNormal, Position.Center),
-            WriteLabel("%", WidthSmall, Position.Center),
+            WriteLabel("% of Deposit", WidthSmall, Position.Center),
             Reset
         );
 
