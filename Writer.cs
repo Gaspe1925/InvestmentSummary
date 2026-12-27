@@ -20,12 +20,7 @@ public static class Writer
     private static readonly int InvestmentSeparatorWidth;
     private static readonly ConsoleColor InvestmentSeparatorColor;
     private static readonly ConsoleColor InvestmentMessageColour;
-
-    private static readonly char HoldingSeparatorChar;
-    private static readonly int HoldingSeparatorWidth;
-    private static readonly ConsoleColor HoldingSeparatorColor;
-    private static readonly ConsoleColor HoldingMessageColour;
-
+    
     private static readonly int ContributionWriteLimit;
 
     private enum Position
@@ -50,11 +45,6 @@ public static class Writer
         int.TryParse(config["Investment:separator_width"], out InvestmentSeparatorWidth);
         Enum.TryParse(config["Investment:separator_colour"] , out InvestmentSeparatorColor);
         Enum.TryParse(config["Investment:message_colour"] , out InvestmentMessageColour);
-
-        HoldingSeparatorChar = config["Holding:separator_char"][0];
-        int.TryParse(config["Holding:separator_width"], out HoldingSeparatorWidth);
-        Enum.TryParse(config["Holding:separator_colour"] , out HoldingSeparatorColor);
-        Enum.TryParse(config["Holding:message_colour"], out HoldingMessageColour);
 
         int.TryParse(config["Report:contribution_write_limit"], out ContributionWriteLimit);
     }
