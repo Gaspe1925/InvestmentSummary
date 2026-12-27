@@ -171,9 +171,9 @@ public static class Writer
             if(investment.Value.Contributions.Sum(x=>x.Value.Deposit) > 0)
             {
                 totalRetrunPercentage = totalReturn / investment.Value.Contributions.Sum(x=>x.Value.Deposit);
-                
+
             }
-                
+
             Console.WriteLine(output, Tab, WriteLabel("Total Return", WidthNormal), WriteNumeric(totalReturn, WidthNormal));
             Console.WriteLine(output, Tab, WriteLabel("% of Deposit", WidthNormal), WriteLabel( totalRetrunPercentage.ToString("P1"), WidthNormal, Position.Right));
             Console.WriteLine();
@@ -364,7 +364,7 @@ public static class Writer
 
         return new string(result);
     }
-    
+
     public static void WriteContributions(Portfolio portfolio)
     {
         WriteHeader($"{Tab}Contributions",
@@ -372,10 +372,10 @@ public static class Writer
             PortfolioSeparatorWidth,
             PortfolioSeparatorColor,
             PortfolioMessageColour, true);
-        
+
         Dictionary<int, Contribution> contributions = portfolio.InvestmentByCurrency["CAD"].Contributions;
         Dictionary<int, decimal> contributionIncreases = Methods.GetContributionIncreases();
-        
+
         int yearStart = contributionIncreases.Min(x => x.Key);
         int yearEnd = contributionIncreases.Max(x => x.Key);
 
@@ -384,9 +384,9 @@ public static class Writer
             Console.WriteLine("Check contribution file for missing data");
             return;
         }
-        
+
         decimal balance = 0;
-        decimal contributionRoom = 0; 
+        decimal contributionRoom = 0;
         decimal roomIncrease = 0;
         decimal deposits = 0;
         decimal withdrawal = 0;
@@ -402,14 +402,14 @@ public static class Writer
             {
                 throw new Exception($"Could not find year {i} in portfolio data");
             }
-            
+
             roomIncrease = contributionIncreases[i];
             balance += roomIncrease;
             deposits = contributions[i].Deposit;
             contributionRoom = balance - deposits;
             withdrawal = contributions[i].Withdrawal;
 
-            if ( i > yearEnd - ContributionWriteLimit && i <= yearEnd) 
+            if ( i > yearEnd - ContributionWriteLimit)
             {
                 Console.WriteLine($"{Tab}{WriteLabel("Year", WidthNormal)}{WriteNumeric(i,WidthNormal)}");
                 Console.WriteLine($"{Tab}{WriteLabel("Increase",WidthNormal)}{WriteNumeric(roomIncrease,WidthNormal)}");
@@ -418,7 +418,7 @@ public static class Writer
                 Console.WriteLine($"{Tab}{WriteLabel("Room Available",WidthNormal)}{WriteNumeric(contributionRoom, WidthNormal)}");
                 Console.WriteLine($"{Tab}{WriteLabel("Withdrawal",WidthNormal)}{WriteNumeric(withdrawal, WidthNormal)}\n");
             }
-            
+
             // set balance
             balance = contributionRoom + withdrawal;
         }
