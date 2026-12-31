@@ -4,7 +4,7 @@ namespace InvestmentViewer;
 
 public static class Methods
 {
-    //ToDo: consider dictionary approach for storing types and actions
+    //ToDo: consider dictionary with processor methods approach for storing types and actions
     private const string Sell = "SELL";
     private const string Buy = "BUY";
     private const string Contribution = "CONT";
