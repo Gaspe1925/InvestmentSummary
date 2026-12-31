@@ -4,7 +4,7 @@ namespace InvestmentViewer;
 
 public static class Methods
 {
-    //ToDo: consider dictionary with processor methods approach for storing types and actions
+    //ToDo: consider dictionary with processor methods approach can add validation in the process method
     private const string Sell = "SELL";
     private const string Buy = "BUY";
     private const string Contribution = "CONT";
@@ -147,9 +147,9 @@ public static class Methods
                     Amount = ParseDecimal(columns[4], path, rowNumber),
                     Currency = columns[5].ToUpper().TrimEnd()
                 };
+                
                 try
                 {
-
                     UpdatePortfolio(portfolio, transaction, path, rowNumber);
                 }
                 catch (Exception e)
