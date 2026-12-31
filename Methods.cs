@@ -4,6 +4,7 @@ namespace InvestmentViewer;
 
 public static class Methods
 {
+    //ToDo: consider dictionary approach for storing types and actions
     private const string Sell = "SELL";
     private const string Buy = "BUY";
     private const string Contribution = "CONT";
@@ -13,7 +14,8 @@ public static class Methods
     private const string Dividends = "DIV";
     private const string Interest = "INT";
     private const string Exchange = "EXCHANGE";
-    private const string Transfer = "TRANSFER";
+    private const string TransferPos = "TRANSFER POS";
+    private const string TransferCash = "TRANSFER Cash";
 
 
     private static readonly string PathData;
@@ -102,7 +104,8 @@ public static class Methods
                 bool isContribution = (type == Contribution || type == Withdrawal);
                 bool isPayout = (type == Dividends || type == Interest);
                 bool isExchange = (type == Exchange);
-                bool isTransfer = (type == Transfer);
+                bool isTransfer = (type == TransferPos || type == TransferCash);
+                
                 if (isContribution || isPayout || isExchange || isTransfer)
                 {
                     columns[3] = "0"; // quantity
@@ -128,14 +131,15 @@ public static class Methods
                         {Interest},
                         {Split},
                         {Reverse},
-                        {Exchange} or,
-                        {Transfer}
+                        {Exchange},
+                        {TransferPos} or,
+                        {TransferCash}
                     """";
                     throw new Exception(e);
                 }
 
                 Transaction transaction = new Transaction()
-                {
+                { 
                     Date = ParseDate(columns[0], path, rowNumber),
                     Type = columns[1].ToUpper().TrimStart().TrimEnd(),
                     Name = columns[2].ToUpper().TrimStart().TrimEnd(),
@@ -183,30 +187,16 @@ public static class Methods
             investment = new Investment();
             portfolio.InvestmentByCurrency.Add(transaction.Currency, investment);
         }
-
-        bool requiresHoldings = (
-            transaction.Type == Buy ||
-            transaction.Type == Sell ||
-            transaction.Type == Dividends ||
-            transaction.Type == Interest ||
-            transaction.Type == Split ||
-            transaction.Type == Reverse
-        );
-
+        
         Holding holding;
-        if (investment.Holdings.TryGetValue(transaction.Name, out holding) == false && requiresHoldings)
+        if (investment.Holdings.TryGetValue(transaction.Name, out holding) == false && string.IsNullOrEmpty(transaction.Name) == false)
         {
             holding = new Holding();
             investment.Holdings.Add(transaction.Name, holding);
         }
 
-        bool requiresContribution = (
-            transaction.Type == Contribution ||
-            transaction.Type == Withdrawal
-        );
-
         Contribution contribution;
-        if (investment.Contributions.TryGetValue(transaction.Date.Year, out contribution) == false && requiresContribution)
+        if (investment.Contributions.TryGetValue(transaction.Date.Year, out contribution) == false)
         {
             contribution = new Contribution();
             investment.Contributions.Add(transaction.Date.Year, contribution);
@@ -258,8 +248,13 @@ public static class Methods
                 investment.Exchange += transaction.Amount;
                 break;
             
-            case Transfer:
-
+            case TransferPos:
+                holding.CostTotal += transaction.Amount;
+                holding.Quantity += transaction.Quantity;
+                break;
+            
+            case TransferCash:
+                investment.Cash += transaction.Amount;
                 break;
 
             Default:

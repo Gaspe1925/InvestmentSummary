@@ -18,10 +18,13 @@ public class Investment
     public Dictionary<string, Holding> Holdings { get; set; } = new Dictionary<string, Holding>(); // string is the position name
 }
 
+// ToDo: Change to stats later
 public class Contribution
 {
     public decimal Deposit { get; set; } = 0;
     public decimal Withdrawal { get; set; } = 0;
+    // public decimal Payouts { get; set; } = 0;
+    // public decimal SalesProfit { get; set; } = 0;
 }
 
 /// <summary>
